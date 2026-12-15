@@ -19,11 +19,6 @@ ApplicationWindow {
     property string surface: "#160508"
     property string muted: "#b7a5a8"
 
-    FontLoader {
-        id: headingFont
-        source: ""
-    }
-
     Rectangle {
         anchors.fill: parent
         gradient: Gradient {
