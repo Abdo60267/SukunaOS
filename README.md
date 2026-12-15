@@ -1,98 +1,59 @@
-# 🔴 SukunaOS - Malevolent Domain Edition 🔴
+# 🔴 SukunaOS — Malevolent Domain Edition
 
-**Uma distribuição Linux baseada em Ubuntu, inspirada em Ryomen Sukuna de Jujutsu Kaisen**
+**A Linux distribution with a crimson-and-gold identity, a full graphical workstation, and a source-built system track.**
 
-> "A Maldição Eterna governa... e o domínio reina supremo"
+SukunaOS has two build tracks in this repository:
 
-SukunaOS é um sistema operacional moderno e usável com identidade visual de domínio malevolente: marcas vermelhas carmesim, cortes Cleave/Dismantle, selos dourados, shrines sagradas e segurança com linguagem de maldição.
+- **Ubuntu Live Edition:** the existing Ubuntu 24.04-based implementation and live-build workflow.
+- **Shrine LFS Edition:** the experimental source-built profile on the `lfs-shrine-minimal` branch, based on LFS 13.1 + BLFS 13.1.
 
-## 🌋 Visão Geral
+The two tracks are kept separate so the source-built system can evolve without breaking the existing Ubuntu edition.
 
-- **Desktop**: `Malevolent Desktop Environment (MDE)` - painel Domain Control, modos Human/Vessel/King, visual de shrine carmesim com influência macOS
-- **Base**: Ubuntu 24.04 LTS (Wayland-ready, performance otimizada)
-- **Segurança**: `King of Curses` LSM, `Cleave Guard`, sandboxing avançado, `Malevolent Domain`
-- **Compatibilidade**: `Domain Compatibility Layer (DCL)` com Wine/Proton
-- **Loja**: `Sukuna Store` para Flatpak, Snap, AppImage, debs e apps Windows
-- **Dev Kit**: Toolchains para C, C++, Python, Java, C#, Rust, Go, Lua, JavaScript
+## Product direction
 
-## 🎨 Identidade Sukuna + Mac Carmesim
+- **Shrine Desktop:** KDE Plasma 6, KWin, Wayland, SDDM, and a custom SukunaOS visual identity.
+- **System base:** glibc, systemd, Linux kernel, standard Linux userspace.
+- **Security:** least privilege, polkit, firewall, sandboxed desktop apps, optional LUKS2 encryption.
+- **Recovery:** Btrfs snapshots, rollback, and a rescue environment.
+- **Gaming:** Vulkan, Mesa, Steam/Proton installation path, controller support, and optional NVIDIA driver track.
+- **Developer tools:** compilers, SDKs, containers, virtualization, and a future signed package manager named Ritual.
 
-**Cores:**
-- 🔴 **Crimson Carmesim**: #C41020 (marca Sukuna primária)
-- 🟡 **Ouro Sagrado**: #D4A84a (selos shrine)
-- ⚫ **Void Shrine**: #0c0406 (fundos profundos)
-- ⚪ **Ferro Frio**: #E8E8E8 (texto, inspirado em SF Pro Display)
+## Visual identity
 
-**Elementos visuais:**
-- Cantos arredondados (estilo Mac)
-- Efeitos de blur e profundidade (depth layers)
-- Ícones geométricos com marcas Sukuna
-- Animações fluidas e responsivas
+- Crimson: `#C41020`
+- Sacred gold: `#D4A84A`
+- Void: `#0C0406`
+- Text: `#E8E8E8`
 
-**Assets:**
-- `assets/sukunaos-logo.svg` - brasão com marcas, selo, silhueta shrine
-- `assets/wallpaper-crimson.svg` - Malevolent Shrine (carmesim)
-- `assets/wallpaper-cleave.svg` - Cleave/Dismantle (cortes dourados)
-- `assets/dock-icons/` - ícones Mac-style com marca Sukuna
+The visual system includes the Malevolent Shrine, Cleave/Dismantle motifs, geometric icons, subtle depth, and accessible high-contrast states.
 
-## 📁 Estrutura do Repositório
+## Repository
 
 ```
 SukunaOS/
-├── docs/              # Especificações, design, roadmaps
-├── src/               # Protótipos de componentes e POCs
-├── scripts/           # Build, instalação, setup (Ubuntu-focused)
-├── systemd/           # Units de serviço
-├── mde/               # Mockup visual do MDE
-├── devkit/            # Templates e docs do Dev Kit
-├── assets/            # Logos, wallpapers, ícones
-├── live/              # Configuração live-build (Ubuntu)
-└── tools/             # Utilitários de teste
+├── apps/              # First-party UI prototypes
+├── assets/            # Logos, wallpapers, icons
+├── config/            # Kernel and system configuration
+├── docs/              # Product, security, architecture, release plans
+├── lfs/               # LFS source-build profile and build order
+├── live/              # Existing Ubuntu live-build
+├── mde/               # Existing MDE prototypes
+├── rootfs/            # Target system configuration
+├── scripts/           # Build and validation helpers
+├── src/               # Existing components and POCs
+└── tools/              # Developer utilities
 ```
 
-## 🚀 Como Usar
+## Shrine LFS Edition
 
-### Build da ISO (Ubuntu 24.04)
-```bash
-cd SukunaOS
-./scripts/build_iso.sh
-```
+See [the source-build profile](lfs/README.md), [architecture](docs/system-architecture.md), [product vision](docs/product-vision.md), and [release quality gates](docs/release-quality.md).
 
-### Teste Local (MDE)
-```bash
-python3 mde/mockup/main.py
-```
+Current branch status: architecture and initial desktop/theme prototypes exist. This is **not yet a bootable ISO**. The reproducible LFS base, full Plasma integration, installer, Ritual package manager, and hardware validation remain engineering work.
 
-### Instalar Dev Kit
-```bash
-./scripts/install_devkit.sh
-```
+## Ubuntu Live Edition
 
-### Teste da Store (POC)
-```bash
-python3 src/sukuna_store_server.py
-```
+The existing Ubuntu build scripts and MDE/store prototypes remain available on the default branch. Use the build instructions for that edition only when working on the Ubuntu profile.
 
-### Criar USB Persistente
-```bash
-./scripts/create_persistent_usb.sh /dev/sdX
-```
+## Quality promise
 
-## 📖 Documentação Principal
-
-- `README_KERNEL.md` - Build de kernel customizado
-- `docs/king_of_curses.md` - Sistema LSM security
-- `docs/malevolent_domain_integration.md` - Sandbox avançado
-- `docs/sukuna_store_and_dcl.md` - Loja e compatibilidade
-- `docs/visual_identity.md` - Linguagem visual (Mac+Sukuna)
-- `docs/devkit.md` - Developer Kit
-- `docs/roadmap.md` - Mapa de desenvolvimento
-
-## 📊 Status
-
-- **Fase 1**: MVP Alpha (5% completo)
-- **Sprint 1.1**: MDE Foundations (20% completo)
-- **Sprint 1.2**: King of Curses LSM (15% completo)
-- **Próximos**: Sukuna Store, Malevolent Domain, Build Pipeline
-
-Base: **Ubuntu 24.04 LTS** ✅
+No unmeasured performance claims, no silent disk formatting, no passwordless root, no unsigned system updates, and no stable-release label until install, recovery, update, rollback, and supported hardware tests pass.
