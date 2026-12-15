@@ -1,0 +1,64 @@
+# Logical package groups for the Shrine image profiles.
+# Names are targets, not an automated build recipe. Resolve versions and dependencies
+# through the selected stable LFS/BLFS books, errata, and the release lock data.
+
+[base]
+source = "LFS 13.1 systemd"
+packages = [
+  "glibc", "gcc", "binutils", "systemd", "bash", "coreutils", "util-linux",
+  "procps-ng", "iproute2", "iputils", "kmod", "grub", "linux-firmware",
+  "sudo", "shadow", "e2fsprogs"
+]
+
+[storage]
+source = "BLFS 13.1"
+packages = [
+  "btrfs-progs", "cryptsetup", "dosfstools", "fuse3", "snapper",
+  "smartmontools", "nvme-cli"
+]
+
+[desktop]
+source = "BLFS 13.1 stable"
+packages = [
+  "wayland", "wayland-protocols", "xwayland", "qt6", "kde-frameworks",
+  "plasma", "kwin", "sddm", "mesa", "vulkan-loader",
+  "xdg-desktop-portal", "xdg-desktop-portal-kde", "polkit",
+  "networkmanager", "pipewire", "wireplumber", "bluez",
+  "udisks2", "upower", "power-profiles-daemon", "nftables"
+]
+
+[desktop_apps]
+source = "BLFS 13.1 and signed third-party app repositories"
+packages = [
+  "dolphin", "konsole", "kate", "ark", "spectacle",
+  "firefox", "flatpak", "discover", "kdeconnect"
+]
+
+[workstation]
+source = "BLFS 13.1 and signed third-party app repositories"
+packages = [
+  "libreoffice", "mpv", "ffmpeg", "blender", "krita",
+  "gimp", "inkscape", "kdenlive"
+]
+
+[developer]
+source = "BLFS 13.1 and signed third-party app repositories"
+packages = [
+  "git", "cmake", "ninja", "llvm", "clang", "rust",
+  "go", "python", "nodejs", "gdb", "strace",
+  "podman", "qemu", "virt-manager"
+]
+
+[gaming]
+source = "BLFS 13.1 and signed third-party app repositories"
+packages = [
+  "vulkan-tools", "gamemode", "mangohud", "gamescope",
+  "steam", "proton", "lutris", "bottles"
+]
+
+[rescue]
+source = "BLFS 13.1"
+packages = [
+  "parted", "gparted", "testdisk", "smartmontools",
+  "btrfs-progs", "cryptsetup", "grub"
+]
