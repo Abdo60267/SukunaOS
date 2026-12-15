@@ -1,33 +1,47 @@
-# Roadmap de lançamento SukunaOS
+# SukunaOS Shrine LFS Roadmap
 
-## Fase 0 — Prova de conceito (0–3 meses)
+The LFS edition is developed as a separate implementation track. Milestones are gated by working software and tests, not calendar promises.
 
-- Definir arquitetura e núcleo do projeto.
-- Criar POCs de segurança, DCL, Store e MDE.
-- Estabelecer pipeline de build de kernel e scripts de desenvolvimento.
+## Milestone 0 — Architecture and contracts
+- [x] Select LFS 13.1 systemd + BLFS 13.1 as the first source-build baseline.
+- [x] Define full desktop direction: KDE Plasma 6 on Wayland.
+- [x] Specify storage, security, package/update, installer, gaming, and quality requirements.
+- [x] Add the first Shrine Welcome visual prototype and Sukuna color scheme.
+- [ ] Pin exact source archives, checksums, patches, and package metadata.
 
-## Fase 1 — MVP Alpha (3–9 meses)
+## Milestone 1 — Bootable base
+- [ ] Build the LFS base in a clean disposable builder.
+- [ ] Produce a bootable text-mode image.
+- [ ] Validate UEFI, storage, networking, firmware, logs, and normal-user accounts.
+- [ ] Add a reproducible build manifest and source cache.
 
-- Implementar instalador básico e driver manager.
-- Criar `Sukuna Store` POC com backend e frontend mínimo.
-- Fornecer `Sukuna Dev Kit` e templates para desenvolvedores.
-- Validar compatibilidade com Wine/Proton e apps comuns.
+## Milestone 2 — Full desktop
+- [ ] Build the stable BLFS desktop stack.
+- [ ] Integrate Plasma, KWin, SDDM, Wayland, and XWayland.
+- [ ] Integrate Mesa/Vulkan, PipeWire, NetworkManager, BlueZ, portals, and polkit.
+- [ ] Apply the SukunaOS theme and first-run flow.
+- [ ] Test multi-monitor, suspend/resume, accessibility, and common peripherals.
 
-## Fase 2 — Beta e estabilidade (9–15 meses)
+## Milestone 3 — System experience
+- [ ] Implement Shrine Control Center.
+- [ ] Implement Developer Mode with explicit polkit authentication.
+- [ ] Implement Ritual package verification and transactions.
+- [ ] Integrate Flatpak and a curated desktop app catalog.
+- [ ] Add workstation, gaming, developer, and rescue profiles.
 
-- Refinar `MDE` e identidade visual.
-- Adicionar `King of Curses` e Malevolent Domain com integração real.
-- Criar snapshots e rollback automáticos.
-- Expandir testes em hardware real e VMs.
+## Milestone 4 — Installation and recovery
+- [ ] Build guided/manual installer.
+- [ ] Add optional LUKS2 and Btrfs subvolume layout.
+- [ ] Integrate snapshots and bootable rollback.
+- [ ] Build rescue environment and backup/restore workflow.
+- [ ] Test interrupted install/update and rollback.
 
-## Fase 3 — Release Candidate (15–24 meses)
+## Milestone 5 — Alpha, beta, and stable
+- [ ] Publish signed alpha images with known limitations.
+- [ ] Build a physical hardware compatibility matrix.
+- [ ] Complete update, security, upgrade, and recovery regression tests.
+- [ ] Freeze and reproduce a release build.
+- [ ] Publish stable only when all release quality gates pass.
 
-- Empacotar imagens ISO e instaladores finais.
-- Criar documentação completa e suporte de hardware.
-- Lançar programas de parcerias com fabricantes e desenvolvedores.
-
-## Pós-lançamento
-
-- Atualizações LTS e backports.
-- Repositório rolling opcional.
-- Suporte corporativo e roadmap de recursos adicionais.
+## Long-term
+- ARM64 port, Secure Boot key enrollment UX, more creative workstation integrations, and an upstream-friendly Shrine shell.
