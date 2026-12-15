@@ -1,0 +1,27 @@
+name: Shrine LFS validation
+
+on:
+  push:
+    branches:
+      - lfs-shrine-minimal
+  pull_request:
+    branches:
+      - lfs-shrine-minimal
+
+permissions:
+  contents: read
+
+jobs:
+  validate-profile:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate profile and configuration
+        run: bash scripts/validate-lfs-profile.sh
