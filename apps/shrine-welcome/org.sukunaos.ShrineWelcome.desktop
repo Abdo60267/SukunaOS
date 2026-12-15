@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Shrine Welcome
+GenericName=First Run Setup
+Comment=Welcome to the SukunaOS Shrine Desktop
+Exec=qml /usr/share/sukunaos/shrine-welcome/Main.qml
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
