@@ -1,0 +1,55 @@
+# SukunaOS source-build profile. Package versions are pinned by the LFS/BLFS books and lock data.
+[profile]
+name = "SukunaOS Shrine"
+version = "0.1.0-dev"
+architecture = "x86_64"
+base_book = "LFS-13.1-systemd"
+extension_book = "BLFS-13.1-systemd"
+libc = "glibc"
+init = "systemd"
+default_filesystem = "btrfs"
+boot_mode = "uefi"
+release_channel = "development"
+
+[kernel]
+default_track = "longterm"
+bootstrap_book_version = "7.1.8"
+candidate_lts = "6.18.68"
+current_stable_candidate = "7.3.9"
+require_hardware_validation = true
+
+[desktop]
+environment = "KDE Plasma 6"
+compositor = "KWin"
+display_protocol = "Wayland"
+login_manager = "SDDM"
+xwayland = true
+theme = "Sukuna Malevolent"
+
+[services]
+network = "NetworkManager"
+audio = "PipeWire"
+bluetooth = "BlueZ"
+firewall = "nftables"
+policy = "polkit"
+portals = "xdg-desktop-portal-kde"
+
+[storage]
+encryption = "LUKS2"
+snapshots = "Btrfs + Snapper"
+rollback_required_for_stable = true
+
+[apps]
+desktop_package_format = "Flatpak"
+system_package_manager = "Ritual"
+system_package_manager_status = "planned"
+browser = "Firefox"
+file_manager = "Dolphin"
+terminal = "Konsole"
+editor = "Kate"
+
+[profiles]
+workstation = ["desktop", "browser", "office", "creative"]
+gaming = ["desktop", "vulkan", "steam-path", "gamemode", "mangohud"]
+developer = ["desktop", "git", "toolchains", "containers", "virtualization"]
+rescue = ["recovery-shell", "disk-tools", "backup-restore", "boot-repair"]
