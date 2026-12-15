@@ -1,0 +1,32 @@
+# Shrine Desktop - starter Sway configuration
+set $mod Mod4
+set $term foot
+set $menu wofi --show drun
+
+font pango:Sans 10
+default_border pixel 2
+gaps inner 6
+gaps outer 4
+
+client.focused          #c41020 #0c0406 #e8e8e8 #d4a84a #c41020
+client.unfocused        #302027 #0c0406 #b8aeb0 #302027 #302027
+
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+e exec thunar
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+e exec swaymsg exit
+bindsym $mod+f fullscreen
+bindsym $mod+space floating toggle
+bindsym Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%F-%H%M%S).png
+
+bar {
+    position top
+    status_command waybar
+    colors {
+        background #0c0406
+        statusline #e8e8e8
+        focused_workspace #c41020 #c41020 #ffffff
+        inactive_workspace #0c0406 #0c0406 #b8aeb0
+    }
+}
