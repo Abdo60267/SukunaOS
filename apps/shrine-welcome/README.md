@@ -7,7 +7,7 @@ A first-party welcome application prototype for the Shrine Desktop. The first ve
 On a development system with Qt 6 Quick Controls installed:
 
 ```sh
-qml6 Main.qml
+qml Main.qml
 ```
 
 The application is deliberately self-contained and does not require root access. System-changing actions belong in separately audited services and must use polkit authorization.
