@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Shrine Desktop
+Comment=Minimal SukunaOS Wayland session
+Exec=sway
+Type=Application
+DesktopNames=Shrine;wlroots
