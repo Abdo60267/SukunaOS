@@ -7,7 +7,6 @@ base_book = "LFS-13.1-systemd"
 extension_book = "BLFS-13.1-systemd"
 libc = "glibc"
 init = "systemd"
-default_filesystem = "btrfs"
 boot_mode = "uefi"
 release_channel = "development"
 
@@ -35,6 +34,7 @@ policy = "polkit"
 portals = "xdg-desktop-portal-kde"
 
 [storage]
+default_filesystem = "btrfs"
 encryption = "LUKS2"
 snapshots = "Btrfs + Snapper"
 rollback_required_for_stable = true
