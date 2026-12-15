@@ -1,32 +1,53 @@
-# SukunaOS Shrine LFS
+# SukunaOS — Shrine LFS Edition
 
-A minimal, usable Linux system built with Linux From Scratch (LFS) and Beyond Linux From Scratch (BLFS). This is a separate experimental build profile; it does not replace the existing Ubuntu-based live-build.
+The flagship, source-built SukunaOS profile. This branch is a new implementation track and does **not** replace the existing Ubuntu-based live-build or its default branch.
 
-## Goals
-- x86_64 first; BIOS/UEFI boot.
-- LFS toolchain and glibc base for broad Linux compatibility.
-- Minimal boot: Linux kernel + systemd (service selection kept small).
-- Real graphical desktop on Wayland: greetd + tuigreet, seatd, Sway, Waybar, foot, wofi, Thunar.
-- Audio via PipeWire; networking via NetworkManager.
-- Developer mode can grant temporary root through polkit/sudo, with explicit authentication.
+The goal is a complete workstation and gaming operating system with a distinctive Sukuna identity, broad Linux compatibility, a polished graphical desktop, strong recovery, and a maintainable update process.
 
-## Important
-This repository contains build scaffolding and configuration, not a finished ISO. LFS is a manual, version-sensitive book. Follow the current LFS book in order, then BLFS for the graphical stack. Never run the scripts against your host root filesystem.
+## Product direction
 
-## Build outline
-1. Use a clean x86_64 Linux build host or disposable VM.
-2. Read the current LFS book: https://www.linuxfromscratch.org/lfs/
-3. Create the LFS partition and user exactly as the book specifies.
-4. Build the LFS toolchain and base system in book order.
-5. Apply `config/kernel.shrine.fragment` to a kernel configuration.
-6. Follow `docs/desktop-stack.md` to build/install the BLFS desktop stack.
-7. Install files from `rootfs/` into the target LFS root, review every unit, then build an initramfs/bootloader as documented by LFS.
-8. Test in QEMU before touching physical disks.
+- **Base:** Linux From Scratch 13.1, systemd edition, with Beyond Linux From Scratch 13.1.
+- **C library:** glibc for broad compatibility with mainstream Linux software.
+- **Init/service manager:** systemd.
+- **Kernel:** Linux 6.18 LTS candidate for the first supported release; keep the LFS 13.1 book kernel available as the known-good bootstrap option. A current stable kernel can be offered in the testing channel after validation.
+- **Desktop:** KDE Plasma 6 on Wayland, KWin compositor, SDDM login, XWayland for legacy apps.
+- **Identity:** custom SukunaOS theme, color scheme, wallpapers, sound scheme, boot artwork, Shrine Control Center, and first-run experience.
+- **Storage:** Btrfs by default, optional LUKS2 encryption, snapshots and rollback.
+- **Apps:** Flatpak for desktop apps; a signed system-package and update workflow called Ritual is specified in `docs/update-and-packaging.md`.
+- **Target:** x86_64 UEFI first; legacy BIOS and ARM64 are later validation targets.
 
-## Resource targets (aspirational, measure before claiming)
-- Idle RAM: target < 250 MiB with graphical session, hardware-dependent.
-- Boot time: target < 10 seconds in a VM, not guaranteed.
-- ISO size: measured only after a reproducible image pipeline exists.
+## Repository map
 
-## Safety
-The root toggle is a developer convenience, not a security boundary. It uses polkit authorization and does not enable passwordless root. Do not expose debug shells or SSH root login in release images.
+- `docs/`: product, architecture, security, recovery, install, gaming, and release plans.
+- `lfs/`: pinned source-build profile and build order.
+- `config/`: kernel configuration fragment and system profiles.
+- `rootfs/`: configuration files to install into the target root.
+- `scripts/`: safe host checks and validation helpers.
+- `apps/`: original Shrine user-interface applications.
+
+## Current status
+
+This branch contains architecture, build configuration, and initial system integration files. It is **not yet a finished distribution or bootable ISO**. The next engineering milestones are the reproducible LFS base build, Plasma integration, installer, package/update tooling, hardware testing, and release-image pipeline.
+
+## Build safety
+
+1. Use a disposable x86_64 Linux VM or dedicated build machine.
+2. Follow the exact LFS 13.1 systemd book and its current errata/security advisories.
+3. Follow BLFS 13.1 for the graphical, networking, audio, and application stack.
+4. Keep source archives, checksums, patches, package manifests, and build logs.
+5. Never run install steps against the host root filesystem.
+6. Boot and test the image in QEMU before using physical hardware.
+
+Official references:
+- LFS: https://www.linuxfromscratch.org/lfs/
+- BLFS: https://www.linuxfromscratch.org/blfs/
+- LFS stable book: https://www.linuxfromscratch.org/lfs/downloads/stable-systemd/
+- BLFS stable book: https://www.linuxfromscratch.org/blfs/view/stable-systemd/
+
+## Non-negotiable quality rules
+
+- No claims about boot time, RAM use, ISO size, or hardware compatibility without measurements.
+- No unsigned system updates.
+- No passwordless root or root desktop session.
+- No destructive installer action without an explicit confirmation and a clear disk summary.
+- No release without a tested recovery path and upgrade/rollback tests.
