@@ -1,0 +1,21 @@
+[General]
+ColorScheme=Sukuna-Malevolent
+Name=SukunaOS Shrine Desktop
+TerminalApplication=konsole
+TerminalService=konsole.desktop
+UseSingleClick=false
+
+[KDE]
+LookAndFeelPackage=org.kde.breeze.desktop
+widgetStyle=Breeze
+
+[Icons]
+Theme=breeze
+
+[WM]
+activeBackground=34,10,14
+activeBlend=212,168,74
+activeForeground=255,255,255
+inactiveBackground=16,5,8
+inactiveBlend=60,35,40
+inactiveForeground=180,165,165
